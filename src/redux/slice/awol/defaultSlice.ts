@@ -1,42 +1,49 @@
 import api from "@/src/api";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-interface DefaultState {
-    customers: any[];
-    customer: any | null;
+// Shape returned by GET v1/awol/customers/defaulters/ (SaleDetailSerializer).
+export interface DefaulterSale {
+    id: number;
+    customer: number;
+    customer_name?: string;
+    customer_phone?: string;
+    product_model: {
+        id: number;
+        model_name: string;
+        product_name?: string;
+        company_name?: string;
+    } | null;
+    total_price: string;
+    down_payment_paid: string;
+    balance: string;
+    monthly_payment: string;
+    next_due_date: string | null;
+    sale_date: string;
     status: string;
+}
+
+interface DefaultState {
+    customers: DefaulterSale[];
+    status: "idle" | "loading" | "succeeded" | "failed";
+    error: string | null;
 }
 
 const initialState: DefaultState = {
     customers: [],
-    customer: null,
     status: "idle",
+    error: null,
 };
 
-// ALL CUSTOMERS
-export const fetchDefaults = createAsyncThunk("defaults/all", async ({token, page}: {token: string, page: number}) => {
-    const res = await api.get( `v1/awol/customers/default?page=${page}`, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-    return res.data.results || res.data;
-});
-
-// SINGLE CUSTOMER (contracts + payments)
-export const fetchDefaultDetails = createAsyncThunk(
-    "defaults/details",
-    async ({token, id}: {token: string, id: string}) => {
-        const res = await api.get( `v1/awol/customers/default/${id}/`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
+// Active installment sales whose next_due_date has passed.
+export const fetchDefaults = createAsyncThunk(
+    "defaults/all",
+    async ({ token }: { token: string }) => {
+        const res = await api.get("v1/awol/customers/defaulters/", {
+            headers: { Authorization: `Bearer ${token}` },
         });
-        return res.data;
+        return (res.data.results || res.data) as DefaulterSale[];
     }
 );
-
-
 
 const defaultSlice = createSlice({
     name: "default",
@@ -44,12 +51,18 @@ const defaultSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
+            .addCase(fetchDefaults.pending, (state) => {
+                state.status = "loading";
+                state.error = null;
+            })
             .addCase(fetchDefaults.fulfilled, (state, action) => {
-            state.customers = action.payload;
+                state.status = "succeeded";
+                state.customers = action.payload;
             })
-            .addCase(fetchDefaultDetails.fulfilled, (state, action) => {
-            state.customer = action.payload;
-            })
+            .addCase(fetchDefaults.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || "Failed to load defaulters";
+            });
     },
 });
 

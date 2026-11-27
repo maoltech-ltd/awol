@@ -1,13 +1,26 @@
-import React from "react"
+"use client";
+
+import React from "react";
 import { persistStore } from "redux-persist";
-import store from "./store";
 import { Provider } from "react-redux";
+import store from "./store";
+import { onUnauthorized } from "../api";
+import { logoutUser } from "./slice/userSlice";
 
-const ReduxProvider = ({children}: {children: React.ReactNode}) => {
-    persistStore(store);
-  return (
-    <Provider store={store}>{children}</Provider>
-  )
-}
+// Create the persistor once, not on every render.
+export const persistor = persistStore(store);
 
-export default ReduxProvider
+onUnauthorized(() => {
+  if (!store.getState().user.token) return;
+  store.dispatch(logoutUser());
+  if (typeof window !== "undefined" && !window.location.pathname.startsWith("/signin")) {
+    const next = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.assign(`/signin?next=${next}`);
+  }
+});
+
+const ReduxProvider = ({ children }: { children: React.ReactNode }) => (
+  <Provider store={store}>{children}</Provider>
+);
+
+export default ReduxProvider;

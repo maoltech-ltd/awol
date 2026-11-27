@@ -38,7 +38,10 @@ const SignIn = () => {
                 setSuccessModalOpen(true);
                 setTimeout(() => {
                     setSuccessModalOpen(false);
-                    router.push("/dashboard");
+                    // Only allow same-site relative paths (no "//host" open redirects).
+                    const next = new URLSearchParams(window.location.search).get("next");
+                    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+                    router.push(safeNext);
                 }, 2000);
             })
             .catch((error: any) => {

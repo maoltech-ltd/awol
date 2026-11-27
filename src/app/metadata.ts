@@ -18,8 +18,6 @@ export const metadata: Metadata = {
       images: [
         {
           url: siteMetadata.socialBanner,
-          width: 1200,
-          height: 630,
           alt: `${siteMetadata.title} Social Banner`,
         },
       ],
@@ -48,6 +46,6 @@ export const metadata: Metadata = {
     alternates: {
       canonical: siteMetadata.siteUrl,
     },
-    category: "Finance Blog",
+    category: "Energy & Electronics",
   };
   

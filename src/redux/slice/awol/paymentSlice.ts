@@ -215,7 +215,8 @@ const paymentSlice = createSlice({
       })
       .addCase(fetchPayments.rejected, (state, action: any) => {
         state.status = "failed";
-        state.error = action.payload;
+        const p = action.payload;
+        state.error = typeof p === "string" ? p : p?.detail || action.error?.message || "Failed to fetch payments";
       })
 
       //

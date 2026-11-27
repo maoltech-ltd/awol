@@ -36,7 +36,7 @@ const jsonLdOrganization = {
   "@type": "Organization",
   name: "Awol",
   url: "https://awol.naijup.ng",
-  logo: "https://awol.naijup.ng/image/awol-logo.png",
+  logo: "https://awol.naijup.ng/image/awol-logo.svg",
   sameAs: ["https://x.com/awol", "https://facebook.com/awol"],
 };
 
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/image/favicon.ico", 
     shortcut: "/image/favicon.ico",
-    apple: "/image/awol-logo.png" 
+    apple: "/image/awol-logo.svg"
   },
   description: siteMetadata.description,
   openGraph: {
@@ -68,8 +68,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteMetadata.socialBanner,
-        width: 1200,
-        height: 630,
         alt: `${siteMetadata.title} Social Banner`,
       },
     ],

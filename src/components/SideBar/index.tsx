@@ -19,7 +19,7 @@ const links = [
   { name: "Customers", href: "/customers", icon: Users },
   { name: "Products", href: "/products", icon: Package },
   { name: "Payments", href: "/payments", icon: CreditCard },
-  { name: "Defaulters", href: "/defualters", icon: AlertTriangle },
+  { name: "Defaulters", href: "/defaulters", icon: AlertTriangle },
 ];
 
 export default function Sidebar({ open, setOpen }: any) {

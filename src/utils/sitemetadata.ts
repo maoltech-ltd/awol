@@ -1,14 +1,14 @@
 const siteMetadata = {
-    title: "Awol | Your Go TO For Green Energy",
+    title: "AWOL | Electric Mobility, Solar & Electronics on Installment",
     author: "MaolTech",
     headerTitle: "Awol",
     description:
-      "Awol is your go-to blog for finance, investment, crypto, startup, business, and economic insights in Nigeria and Africa.",
+      "AWOL makes electric bikes, solar energy systems and smart electronics accessible in Nigeria through instant purchase or flexible installment plans.",
     language: "en-US",
     theme: "light", // system / dark also works
     siteUrl: "https://awol.naijup.ng", // use your live domain
-    siteLogo: "/logo.png",
-    socialBanner: "/social-banner.png", // recommended 1200x630
+    siteLogo: "/image/awol-logo.svg",
+    socialBanner: "/image/character.png",
     email: "admin@naijup.ng",
     github: "https://github.com/maoltech",
     twitter: "https://x.com/awol",
@@ -25,6 +25,8 @@ const siteMetadata = {
       "Electric mobility",
       "Electronics",
       "Inverters",
+      "Buy now pay later Nigeria",
+      "Solar installment",
     ],
   };
   

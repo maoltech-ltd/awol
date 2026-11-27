@@ -1,6 +1,5 @@
 import api from "@/src/api";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { headers } from "next/headers";
 
 
 export interface UserState {
