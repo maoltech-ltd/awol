@@ -134,21 +134,21 @@ export default function SolarCalculator() {
   const whatsappMessage = `Hello, I need a solar setup.%0APeak load: ${localSizing.peakLoad}W%0ADaily energy: ${(localSizing.dailyEnergy / 1000).toFixed(2)}kWh%0ABattery: ${(localSizing.batteryWh / 1000).toFixed(2)}kWh%0APanels: ${localSizing.panelCount} x ${panelWatts}W`;
 
   return (
-    <main className="min-h-screen bg-[#f7f8f3] text-slate-950">
-      <section className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-transparent text-slate-950 dark:text-white">
+      <section className="border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 md:px-6">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-3 py-1 text-sm font-medium text-amber-800 dark:text-amber-200">
             <Sun size={16} />
             Appliance-based solar sizing
           </div>
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <h1 className="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">Smart solar calculator</h1>
-              <p className="mt-3 max-w-2xl leading-7 text-slate-600">
+              <p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
                 Size a practical inverter, battery bank, and solar array from real appliance usage, then request matching AWOL products from the backend.
               </p>
             </div>
-            <button onClick={getRecommendation} disabled={loading || items.length === 0} className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-slate-950 px-5 text-sm font-semibold text-white disabled:opacity-60">
+            <button onClick={getRecommendation} disabled={loading || items.length === 0} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 shadow-glow transition hover:from-brand-400 active:scale-[.97] px-5 text-sm font-semibold text-white disabled:opacity-60">
               <Send size={18} />
               {loading ? "Checking..." : "Find AWOL products"}
             </button>
@@ -158,16 +158,16 @@ export default function SolarCalculator() {
 
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-8 md:px-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-5">
-          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm">
             <div className="flex flex-col gap-3 sm:flex-row">
-              <select value={selectedAppliance} onChange={(e) => setSelectedAppliance(e.target.value)} className="h-11 flex-1 rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500">
+              <select value={selectedAppliance} onChange={(e) => setSelectedAppliance(e.target.value)} className="h-11 flex-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15">
                 {applianceDefaults.map(([name, watts]) => (
                   <option key={name} value={name}>
                     {name} ({watts}W)
                   </option>
                 ))}
               </select>
-              <button onClick={addAppliance} className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-amber-500 px-4 text-sm font-semibold text-slate-950">
+              <button onClick={addAppliance} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 text-sm font-semibold text-slate-950">
                 <Plus size={18} />
                 Add appliance
               </button>
@@ -176,32 +176,32 @@ export default function SolarCalculator() {
 
           <div className="space-y-3">
             {items.map((item) => (
-              <motion.div key={item.id} layout className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+              <motion.div key={item.id} layout className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm">
                 <div className="grid gap-3 md:grid-cols-[1fr_120px_120px_140px_44px] md:items-end">
                   <div>
-                    <label className="text-xs font-medium text-slate-500">Appliance</label>
-                    <input value={item.name} onChange={(e) => updateItem(item.id, "name", e.target.value)} className="mt-1 h-11 w-full rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500" />
+                    <label className="text-xs font-medium text-slate-500 dark:text-slate-400">Appliance</label>
+                    <input value={item.name} onChange={(e) => updateItem(item.id, "name", e.target.value)} className="mt-1 h-11 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-500">Watts</label>
-                    <input type="number" value={item.watts} onChange={(e) => updateItem(item.id, "watts", Number(e.target.value))} className="mt-1 h-11 w-full rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500" />
+                    <label className="text-xs font-medium text-slate-500 dark:text-slate-400">Watts</label>
+                    <input type="number" value={item.watts} onChange={(e) => updateItem(item.id, "watts", Number(e.target.value))} className="mt-1 h-11 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-500">Qty</label>
-                    <input type="number" min={0} value={item.qty} onChange={(e) => updateItem(item.id, "qty", Number(e.target.value))} className="mt-1 h-11 w-full rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500" />
+                    <label className="text-xs font-medium text-slate-500 dark:text-slate-400">Qty</label>
+                    <input type="number" min={0} value={item.qty} onChange={(e) => updateItem(item.id, "qty", Number(e.target.value))} className="mt-1 h-11 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-500">Hours and period</label>
+                    <label className="text-xs font-medium text-slate-500 dark:text-slate-400">Hours and period</label>
                     <div className="mt-1 grid grid-cols-2 gap-2">
-                      <input type="number" min={0} value={item.hours} onChange={(e) => updateItem(item.id, "hours", Number(e.target.value))} className="h-11 rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500" />
-                      <select value={item.period} onChange={(e) => updateItem(item.id, "period", e.target.value as Appliance["period"])} className="h-11 rounded-md border border-slate-200 px-2 outline-none focus:border-amber-500">
+                      <input type="number" min={0} value={item.hours} onChange={(e) => updateItem(item.id, "hours", Number(e.target.value))} className="h-11 rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
+                      <select value={item.period} onChange={(e) => updateItem(item.id, "period", e.target.value as Appliance["period"])} className="h-11 rounded-xl border border-slate-200 dark:border-slate-700 px-2 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15">
                         <option value="day">Day</option>
                         <option value="night">Night</option>
                         <option value="both">Both</option>
                       </select>
                     </div>
                   </div>
-                  <button onClick={() => setItems((current) => current.filter((next) => next.id !== item.id))} className="flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-red-600">
+                  <button onClick={() => setItems((current) => current.filter((next) => next.id !== item.id))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-red-600">
                     <Trash2 size={18} />
                   </button>
                 </div>
@@ -209,7 +209,7 @@ export default function SolarCalculator() {
             ))}
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 font-semibold">
               <Calculator size={18} />
               System assumptions
@@ -225,7 +225,7 @@ export default function SolarCalculator() {
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-5 lg:h-fit">
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <Zap size={20} className="text-amber-500" />
               Sizing result
@@ -244,10 +244,10 @@ export default function SolarCalculator() {
             </div>
           </div>
 
-          {error && <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3 text-sm text-red-700 dark:text-red-300">{error}</div>}
 
           {recommendation && (
-            <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <BatteryCharging size={20} className="text-emerald-600" />
                 Recommended products
@@ -258,7 +258,7 @@ export default function SolarCalculator() {
                 <RecommendationItem label="Panels" item={recommendation.recommendations?.panel} />
                 <RecommendationItem label="Controller" item={recommendation.recommendations?.charge_controller} />
               </div>
-              <div className="mt-4 rounded-md bg-slate-950 p-4 text-white">
+              <div className="mt-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 shadow-glow transition hover:from-brand-400 active:scale-[.97] p-4 text-white">
                 <div className="text-sm text-slate-300">Estimated product total</div>
                 <div className="mt-1 text-2xl font-semibold">{formatMoney(recommendation.total_price)}</div>
               </div>
@@ -266,24 +266,24 @@ export default function SolarCalculator() {
           )}
         </aside>
       </section>
-    </main>
+    </div>
   );
 }
 
 function NumberField({ label, value, onChange, step = 1 }: { label: string; value: number; step?: number; onChange: (value: number) => void }) {
   return (
     <label>
-      <span className="text-xs font-medium text-slate-500">{label}</span>
-      <input type="number" step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 h-11 w-full rounded-md border border-slate-200 px-3 outline-none focus:border-amber-500" />
+      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span>
+      <input type="number" step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 h-11 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
     </label>
   );
 }
 
 function ResultRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-md bg-slate-50 px-3 py-2">
-      <span className="text-sm text-slate-500">{label}</span>
-      <span className="text-sm font-semibold text-slate-950">{value}</span>
+    <div className="flex items-center justify-between gap-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3 py-2">
+      <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="text-sm font-semibold text-slate-950 dark:text-white">{value}</span>
     </div>
   );
 }
@@ -291,22 +291,22 @@ function ResultRow({ label, value }: { label: string; value: string }) {
 function RecommendationItem({ label, item }: { label: string; item: any }) {
   if (!item?.product) {
     return (
-      <div className="rounded-md border border-dashed border-slate-300 p-3 text-sm text-slate-500">
+      <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-600 p-3 text-sm text-slate-500 dark:text-slate-400">
         {label}: no matching product configured
       </div>
     );
   }
 
   return (
-    <div className="rounded-md border border-slate-200 p-3">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-3">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-sm font-semibold">{label}</div>
-          <div className="mt-1 text-sm text-slate-600">{item.product.model_name}</div>
+          <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">{item.product.model_name}</div>
         </div>
         <div className="text-right text-sm font-semibold">x{item.quantity}</div>
       </div>
-      <div className="mt-2 text-sm text-emerald-700">{formatMoney(item.product.cash_price)}</div>
+      <div className="mt-2 text-sm text-emerald-700 dark:text-emerald-300">{formatMoney(item.product.cash_price)}</div>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 import ProductsClient from "./ProductsClient";
 
 export default function Page({ searchParams }: { searchParams?: { page?: string } }) {

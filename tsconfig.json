@@ -21,8 +21,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "editor.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/components/Footer", "src/app/(account)/signin", "src/app/(account)/signup"],
-  "exclude": ["node_modules"],
-  "types": ["@types/editorjs__table", "@types/editorjs__embed"]
-
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
 }

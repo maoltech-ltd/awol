@@ -18,18 +18,6 @@ const initialState: ImageState = {
     error: null,
 };
 
-// Thunk to create a new post
-// export const createImage = createAsyncThunk('posts/createImage', async (newImage: File) => {
-//     if(newImage instanceof File){
-//     const formData = new FormData();
-//     formData.append('file', newImage)
-//     const headers = {
-//         'Content-Type': 'multipart/form-data'
-//     }
-//     const response = await api.post('v1/file/', formData, {headers});
-//     return response.data;
-//     }
-// });
 export const createImage = createAsyncThunk('posts/createImage', async (newImage: File, { rejectWithValue }) => {
     if(newImage instanceof File){
         try {
@@ -49,7 +37,6 @@ export const createImage = createAsyncThunk('posts/createImage', async (newImage
         }
     }
 });
-
 
 const imageSlice = createSlice({
     name: "image",

@@ -78,17 +78,17 @@ export default function NewPayment() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="mx-auto max-w-7xl text-slate-900 dark:text-slate-100">
       <form
         onSubmit={submit}
-        className="mx-auto max-w-2xl space-y-6 rounded-lg border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="mx-auto max-w-2xl space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <h1 className="text-2xl font-semibold text-slate-950 dark:text-white">
           Record Payment
         </h1>
 
         {error && (
-          <div className="rounded-md bg-red-50 p-3 text-red-700 dark:bg-red-950/40 dark:text-red-300">
+          <div className="rounded-xl bg-red-50 p-3 text-red-700 dark:bg-red-950/40 dark:text-red-300">
             {error}
           </div>
         )}
@@ -148,7 +148,7 @@ export default function NewPayment() {
 
         <button
           disabled={loading}
-          className="w-full rounded-md bg-slate-950 py-3 font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+          className="w-full rounded-xl py-3 font-medium text-white transition disabled:opacity-60 bg-gradient-to-r from-brand-500 to-brand-600 shadow-glow hover:from-brand-400 active:scale-[.97]"
         >
           {loading ? "Saving Payment..." : "Save Payment"}
         </button>

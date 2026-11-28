@@ -34,8 +34,8 @@ const persistConfig: PersistConfig<ReturnType<typeof rootReducer>> = {
   key: "root",
   storage,
   timeout: 6000,
-  whitelist: ["user", "image", "post"],     // persist ONLY tiny slices (adjust based on your app)
-  blacklist: ["posts", "bulkCategories", "categories", "comments", "secondUser"], // VERY IMPORTANT
+  // Persist only the session. Business data is always re-fetched from the API.
+  whitelist: ["user"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

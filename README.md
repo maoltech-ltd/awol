@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AWOL
 
-## Getting Started
+Storefront and back office for AWOL — electric mobility, solar energy and smart electronics,
+sold outright or on installment plans.
 
-First, run the development server:
+- **Public site:** landing page, product store (`/customer/products`), product pages with Easy Buy
+  eligibility, solar calculator, customer self-registration links, about/contact/privacy.
+- **Back office (sign-in required):** dashboard, companies, products & models, customers,
+  payments and defaulters.
+
+Built with Next.js 14 (App Router), Tailwind CSS, Redux Toolkit and Framer Motion.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+echo "NEXT_PUBLIC_BASE_URL=http://127.0.0.1:8000/api/" > .env.local
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_BASE_URL` | Backend API base URL, e.g. `https://api.example.com/api/` (defaults to `http://127.0.0.1:8000/api/`) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run build
+PORT=2000 sh ./bin/start.sh
+```
 
-## Learn More
+Or with Docker (serves on port 2000):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Brand assets
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- `public/brand/awol-logo.svg` / `.png` — full logo (mark + wordmark)
+- `public/brand/awol-mark.svg` — mark only
+- `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png` — favicon (its own design: a bolt inside a sun ring)
+- `public/brand/social-banner.png` — 1200×630 Open Graph image
 
-## Deploy on Vercel
+In code, use `src/components/Brand/Logo.tsx` (`<AwolLogo />`, `<AwolMark />`); the wordmark follows the current theme.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Animation helpers
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`src/components/motion` provides `Reveal`, `Stagger`/`StaggerItem`, `AnimatedCounter`, `TiltCard`,
+`Magnetic`, `SplitWords` and `AuroraBackground`. Animations respect the user's reduced-motion setting.
