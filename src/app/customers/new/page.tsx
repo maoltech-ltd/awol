@@ -175,10 +175,10 @@ export default function NewCustomerPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <section className="mx-auto max-w-3xl rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="mx-auto max-w-7xl text-slate-900 dark:text-slate-100">
+      <section className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 rounded-md bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+          <div className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
             {mode === "direct" ? <Plus size={16} /> : <LinkIcon size={16} />}
             {mode === "direct" ? "Admin adds customer" : "Customer registration link"}
           </div>
@@ -192,7 +192,7 @@ export default function NewCustomerPage() {
           </p>
         </div>
 
-        <div className="mb-6 grid grid-cols-1 gap-2 rounded-lg bg-slate-100 p-1 dark:bg-slate-950 sm:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-2 rounded-2xl bg-slate-100 p-1 dark:bg-slate-950 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => {
@@ -282,7 +282,7 @@ export default function NewCustomerPage() {
               <input value={directForm.guarantor_name} onChange={(event) => updateDirect("guarantor_name", event.target.value)} className={inputClass} />
             </div>
 
-            <button disabled={loading || !user?.token} className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">
+            <button disabled={loading || !user?.token} className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white transition disabled:opacity-60 bg-gradient-to-r from-brand-500 to-brand-600 shadow-glow hover:from-brand-400 active:scale-[.97]">
               <Check size={17} />
               {loading ? "Adding customer..." : "Add Customer"}
             </button>
@@ -328,7 +328,7 @@ export default function NewCustomerPage() {
               </div>
             </div>
             {inviteForm.selected_product_model && (
-              <div className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>Cash price</label>
                   <input type="number" min="1" value={inviteForm.custom_cash_price} onChange={(event) => updateInvite("custom_cash_price", event.target.value)} className={inputClass} />
@@ -352,7 +352,7 @@ export default function NewCustomerPage() {
               <textarea value={inviteForm.note} onChange={(event) => updateInvite("note", event.target.value)} className={textAreaClass} placeholder="Optional note for staff" />
             </div>
 
-            <button disabled={loading || !user?.token} className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
+            <button disabled={loading || !user?.token} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
               <Send size={17} />
               {loading ? "Generating link..." : "Generate Unique Link"}
             </button>
@@ -360,13 +360,13 @@ export default function NewCustomerPage() {
         )}
 
         {publicUrl && (
-          <div className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950">
+          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950">
             <label className="text-sm font-medium text-emerald-950 dark:text-emerald-100">
               Unique customer registration link
             </label>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              <input readOnly value={publicUrl} className="h-11 flex-1 rounded-md border border-emerald-200 bg-white px-3 text-sm text-slate-950 dark:border-emerald-800 dark:bg-slate-950 dark:text-white" />
-              <button onClick={copyLink} className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
+              <input readOnly value={publicUrl} className="h-11 flex-1 rounded-xl border border-emerald-200 bg-white px-3 text-sm text-slate-950 dark:border-emerald-800 dark:bg-slate-950 dark:text-white" />
+              <button onClick={copyLink} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
                 <Copy size={16} />
                 Copy Link
               </button>
@@ -375,11 +375,11 @@ export default function NewCustomerPage() {
         )}
 
         {message && (
-          <div className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
             {message}
           </div>
         )}
       </section>
-    </main>
+    </div>
   );
 }

@@ -6,6 +6,7 @@ import { useRouter, useParams } from "next/navigation";
 import { useSelector } from "react-redux";
 import { RootState } from "@/src/redux/store";
 import api from "@/src/api";
+import PageLoader from "@/src/components/PageLoader";
 
 export default function UpdateProduct() {
   const id = useParams().id  
@@ -52,7 +53,7 @@ export default function UpdateProduct() {
     router.push(`/products/single/${id}`);
   }
 
-  if (loading) return <div className="p-6">Loading...</div>;
+  if (loading) return <PageLoader />;
 
   return (
     <motion.form

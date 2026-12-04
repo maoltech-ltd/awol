@@ -1,47 +1,7 @@
-// import api from "@/src/api";
-// import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-
-// interface PaymentState {
-//     payments: any[];
-//     status: string;
-// }
-
-// const initialState: PaymentState = {
-//     payments: [],
-//     status: "idle",
-// };
-
-// // ADD PAYMENT
-// export const addPayment = createAsyncThunk(
-//     "payments/add",
-//     async ({token, data}: {token: string, data: any}) => {
-//         const res = await api.post( "v1/awol/payments/add/", data, {
-//             headers: {
-//                 Authorization: `Bearer ${token}`,
-//             },
-//         });
-//         return res.data;
-//     }
-// );
-
-// const paymentSlice = createSlice({
-//     name: "payment",
-//     initialState,
-//     reducers: {},
-//     extraReducers: (builder) => {
-//         builder.addCase(addPayment.fulfilled, (state, action) => {
-//         state.payments.push(action.payload);
-//         });
-//     },
-// });
-
-// export default paymentSlice.reducer;
 import api from "@/src/api";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { Customer } from "./customerSlice";
 import { ProductModel } from "./productSlice";
-
-
 
 export interface Sale {
   id: number;
@@ -91,26 +51,6 @@ const initialState: PaymentState = {
   count: 0,
 };
 
-//
-// FETCH ALL PAYMENTS
-//
-// export const fetchPayments = createAsyncThunk(
-//   "payments/fetchAll",
-//   async (token: string, { rejectWithValue }) => {
-//     try {
-//       console.log("Fetching payments with token:", token);
-//       const res = await api.get("v1/awol/payments/", {
-//         headers: {
-//           Authorization: `Bearer ${token}`,
-//         },
-//       });
-//       console.log("API response:", res.data);
-//       return res.data;
-//     } catch (err: any) {
-//       return rejectWithValue(err.response?.data || "Failed to fetch payments");
-//     }
-//   }
-// );
 export const fetchPayments = createAsyncThunk(
   "payments/fetchAll",
   async (
@@ -139,9 +79,6 @@ export const fetchPayments = createAsyncThunk(
     }
   }
 );
-//
-// FETCH SINGLE PAYMENT
-//
 export const fetchSinglePayment = createAsyncThunk(
   "payments/fetchSingle",
   async (
@@ -162,9 +99,6 @@ export const fetchSinglePayment = createAsyncThunk(
   }
 );
 
-//
-// ADD PAYMENT
-//
 export const addPayment = createAsyncThunk(
   "payments/add",
   async (
@@ -185,9 +119,6 @@ export const addPayment = createAsyncThunk(
   }
 );
 
-//
-// SLICE
-//
 const paymentSlice = createSlice({
   name: "payment",
   initialState,
@@ -200,9 +131,6 @@ const paymentSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      //
-      // FETCH ALL
-      //
       .addCase(fetchPayments.pending, (state) => {
         state.status = "loading";
       })
@@ -219,9 +147,6 @@ const paymentSlice = createSlice({
         state.error = typeof p === "string" ? p : p?.detail || action.error?.message || "Failed to fetch payments";
       })
 
-      //
-      // FETCH SINGLE
-      //
       .addCase(fetchSinglePayment.pending, (state) => {
         state.status = "loading";
       })
@@ -234,9 +159,6 @@ const paymentSlice = createSlice({
         state.error = action.payload;
       })
 
-      //
-      // ADD PAYMENT
-      //
       .addCase(addPayment.pending, (state) => {
         state.status = "loading";
       })

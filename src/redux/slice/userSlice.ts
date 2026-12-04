@@ -1,7 +1,6 @@
 import api from "@/src/api";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-
 export interface UserState {
     userId: string;
     userName: string;
@@ -31,7 +30,6 @@ const initialState: UserState = {
     createdAt: null,
     isAuthor: false
 }
-
 
 export const fetchUser = createAsyncThunk('user/fetchUser', async (token: string) => {
     const headers = {

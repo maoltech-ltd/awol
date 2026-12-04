@@ -9,6 +9,7 @@ import { Link as LinkIcon, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
+import PageLoader from "@/src/components/PageLoader";
 
 export default function CustomersPageClient({ searchParams }: any) {
   const page = Number(searchParams?.page ?? 1);
@@ -27,14 +28,12 @@ export default function CustomersPageClient({ searchParams }: any) {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen bg-slate-50 p-6 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-        Loading...
-      </div>
+      <PageLoader />
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="mx-auto max-w-7xl text-slate-900 dark:text-slate-100">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-950 dark:text-white">Customers</h1>
@@ -46,14 +45,14 @@ export default function CustomersPageClient({ searchParams }: any) {
         <div className="flex flex-col gap-2 sm:flex-row">
           <Link
             href="/customers/new?mode=direct"
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-slate-950 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+            className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition bg-gradient-to-r from-brand-500 to-brand-600 shadow-glow hover:from-brand-400 active:scale-[.97]"
           >
             <Plus size={16} />
             Add Customer
           </Link>
           <Link
             href="/customers/new?mode=invite"
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-emerald-700 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-50 dark:border-emerald-400 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-50 dark:border-emerald-400 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-slate-800"
           >
             <LinkIcon size={16} />
             Create Customer Link
@@ -68,7 +67,7 @@ export default function CustomersPageClient({ searchParams }: any) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
-            className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
           >
             <div>
               <h2 className="text-lg font-semibold text-slate-950 dark:text-white">

@@ -89,7 +89,7 @@ export default function PaymentsPage() {
   const loading = status === "loading" || status === "idle";
 
   return (
-    <div className="min-h-screen bg-slate-50 p-2 text-slate-900 sm:p-6 dark:bg-slate-950 dark:text-slate-100">
+    <div className="mx-auto max-w-7xl text-slate-900 dark:text-slate-100">
       <div className="mb-8 flex items-baseline justify-between">
         <h1 className="text-3xl font-bold text-slate-950 dark:text-white">Payments</h1>
         {status === "succeeded" && <span className="text-sm text-slate-500">{count} total</span>}
@@ -117,7 +117,7 @@ export default function PaymentsPage() {
           {error}
         </div>
       ) : (
-        <div className="relative overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           {loading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60 dark:bg-slate-900/60">
               <div className="h-10 w-10 animate-spin rounded-full border-b-2 border-t-2 border-emerald-500" />
@@ -200,7 +200,7 @@ export default function PaymentsPage() {
         <button
           disabled={!prevPage || loading}
           onClick={() => prevPage && setPage(prevPage)}
-          className="rounded-md bg-slate-200 px-4 py-2 text-slate-800 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-100"
+          className="rounded-xl bg-slate-200 px-4 py-2 text-slate-800 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-100"
         >
           Previous
         </button>
@@ -208,7 +208,7 @@ export default function PaymentsPage() {
         <button
           disabled={!nextPage || loading}
           onClick={() => nextPage && setPage(nextPage)}
-          className="rounded-md bg-slate-200 px-4 py-2 text-slate-800 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-100"
+          className="rounded-xl bg-slate-200 px-4 py-2 text-slate-800 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-100"
         >
           Next
         </button>

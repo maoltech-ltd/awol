@@ -1,18 +1,11 @@
 "use client";
+
+import { useSelector } from "react-redux";
 import ProfileDetails from "@/src/components/Profile/ProfileDetails";
-import ProtectedRoute from "@/src/components/ProtectedRoute";
+import type { RootState } from "@/src/redux/store";
 
-const UserProfile = () => {
-  return (
-    <ProtectedRoute>
-      {({ user }: any) => (
-        <div>
-          <ProfileDetails user={user} />
-        </div>
-      )}
-    </ProtectedRoute>
-    
-  )
+// Access is enforced by AuthGuard in the back-office shell.
+export default function UserProfile() {
+  const user = useSelector((s: RootState) => s.user);
+  return <ProfileDetails user={user} />;
 }
-
-export default UserProfile;

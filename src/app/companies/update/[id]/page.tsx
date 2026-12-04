@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { RootState } from "@/src/redux/store";
 import api from "@/src/api";
+import PageLoader from "@/src/components/PageLoader";
 
 type CompanyForm = {
   name: string;
@@ -93,7 +94,7 @@ export default function UpdateCompany() {
     }
   }
 
-  if (loading) return <div className="p-6">Loading…</div>;
+  if (loading) return <PageLoader />;
 
   return (
     <motion.form

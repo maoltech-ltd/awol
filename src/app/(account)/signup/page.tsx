@@ -1,99 +1,74 @@
 "use client";
-import { useAppDispatch } from '@/src/redux/hooks/dispatch';
-import { useSelector } from 'react-redux';
-import Link from 'next/link';
-import { registerUser } from '@/src/redux/slice/userSlice';
-import { useForm } from 'react-hook-form';
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useRouter } from 'next/navigation';
-import { AiOutlineEye, AiOutlineEyeInvisible } from '@/src/components/icon';
-import { useState } from 'react';
 
-const SignUp = () => {
-    const dispatch = useAppDispatch();
-    const router = useRouter();
-    const { isLoggedIn, status } = useSelector((state: any) => state.user);
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import * as Yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { ArrowRight, AtSign, Loader2, Lock, Mail } from "lucide-react";
+import { useAppDispatch } from "@/src/redux/hooks/dispatch";
+import { registerUser } from "@/src/redux/slice/userSlice";
+import AuthLayout from "@/src/components/Auth/AuthLayout";
+import FormField from "@/src/components/Auth/FormField";
+import FormAlert from "@/src/components/Auth/FormAlert";
 
-    const [showPassword, setShowPassword] = useState(false);
+const schema = Yup.object({
+  username: Yup.string().required("Username is required"),
+  email: Yup.string().email("Enter a valid email").required("Email is required"),
+  password: Yup.string().min(8, "Use at least 8 characters").required("Password is required"),
+});
 
-    // form validation rules 
-    const validationSchema = Yup.object().shape({
-        username: Yup.string().required('Username is required'),
-        email: Yup.string().email().required('Email is required'),
-        password: Yup.string().required('Password is required')
-    });
+type FormValues = Yup.InferType<typeof schema>;
 
-    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
-        resolver: yupResolver(validationSchema)
-    });
+export default function SignUp() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const [error, setError] = useState("");
 
-    async function onSubmit(data: any) {
-        const resultAction = await dispatch(registerUser(data));
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: yupResolver(schema) });
 
-        if (registerUser.fulfilled.match(resultAction)) {
-            router.push('/');
-        } else {
-            console.log('Registration failed: ', resultAction.payload);
-        }
+  async function onSubmit(data: FormValues) {
+    setError("");
+    const result = await dispatch(registerUser(data as any));
+    if (registerUser.fulfilled.match(result)) {
+      router.push("/dashboard");
+    } else {
+      setError(result.error?.message || "Registration failed. Please try again.");
     }
+  }
 
-    return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-dark">
-            <div className="card w-full max-w-md bg-white dark:bg-dark rounded-lg shadow-lg p-6 space-y-4">
-                <h4 className="text-center text-2xl font-semibold dark:text-white">Register</h4>
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                    <div className="form-group">
-                        <label className="dark:text-white">Username</label>
-                        <input 
-                            type="text"
-                            {...register('username')} 
-                            className={`form-control w-full p-3 rounded-lg border ${errors.username ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-blue-500`}
-                        />
-                        {errors.username && <span className="text-red-500 text-sm">{errors.username?.message}</span>}
-                    </div>
-                    <div className="form-group">
-                        <label className="dark:text-white">Email</label>
-                        <input 
-                            type="text"
-                            {...register('email')} 
-                            className={`form-control w-full p-3 rounded-lg border ${errors.email ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-blue-500`}
-                        />
-                        {errors.email && <span className="text-red-500 text-sm">{errors.email?.message}</span>}
-                    </div>
-                    <div className="form-group relative">
-                        <label className="dark:text-white">Password</label>
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            {...register('password')}
-                            className={`form-control w-full p-3 rounded-lg border ${errors.password ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-blue-500`}
-                        />
-                        <div
-                            className="absolute top-10 right-3 cursor-pointer text-gray-500"
-                            onClick={() => setShowPassword(prev => !prev)}
-                        >
-                            {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
-                        </div>
-                        {errors.password && <span className="text-red-500 text-sm">{errors.password?.message}</span>}
-                    </div>
-                    <div className="flex justify-between items-center">
-                        <button
-                            disabled={isSubmitting}
-                            className="btn btn-primary w-full bg-gradient-to-r from-blue-500 to-teal-400 text-white py-2 rounded-lg transition duration-300 ease-in-out transform hover:scale-105"
-                        >
-                            {isSubmitting ? <span className="spinner-border spinner-border-sm mr-1"></span> : "Register"}
-                        </button>
-                    </div>
-                    <div className="flex justify-center mt-4">
-                        <Link href="/signin" className="text-blue-500 hover:underline dark:text-blue-400">
-                            Already have an account? Login
-                        </Link>
-                    </div>
-                </form>
-            </div>
-        </div>
-    );
-};
-
-export default SignUp;
-
+  return (
+    <AuthLayout title="Create your account" subtitle="Set up a staff login for the AWOL back office.">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        <FormAlert type="error" message={error} />
+        <FormField label="Username" autoComplete="username" placeholder="jdoe" icon={<AtSign size={18} />} error={errors.username?.message} {...register("username")} />
+        <FormField label="Email" type="email" autoComplete="email" placeholder="you@company.com" icon={<Mail size={18} />} error={errors.email?.message} {...register("email")} />
+        <FormField
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          icon={<Lock size={18} />}
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <button type="submit" disabled={isSubmitting} className="btn-primary btn-shine w-full py-3.5 text-base">
+          {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : null}
+          {isSubmitting ? "Creating account…" : "Create account"}
+          {!isSubmitting && <ArrowRight size={18} />}
+        </button>
+        <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+          Already have an account?{" "}
+          <Link href="/signin" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+            Sign in
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
+  );
+}

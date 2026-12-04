@@ -141,7 +141,7 @@ export default function AddModelClient() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-white dark:from-gray-900 dark:to-gray-950 py-12 px-4">
+    <div className="mx-auto max-w-7xl">
 
       <motion.form
         initial={{ opacity: 0, y: 40 }}
@@ -265,7 +265,7 @@ export default function AddModelClient() {
                     alt="preview"
                     width={120}
                     height={120}
-                    className="rounded-lg shadow-md"
+                    className="rounded-2xl shadow-md"
                   />
                 </motion.div>
               )}

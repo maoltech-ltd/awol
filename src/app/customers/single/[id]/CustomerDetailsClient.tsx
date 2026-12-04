@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { useAppDispatch } from "@/src/redux/hooks/dispatch";
 import { fetchCustomerDetails } from "@/src/redux/slice/awol/customerSlice";
 import { RootState } from "@/src/redux/store";
+import PageLoader from "@/src/components/PageLoader";
 
 const currency = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -23,15 +24,15 @@ export default function CustomerDetailsClient({ id }: { id: string }) {
     dispatch(fetchCustomerDetails({ token: user.token, id }));
   }, [user?.token, id, dispatch]);
 
-  if (status === "loading") return <div className="p-6 text-slate-800 dark:text-slate-100">Loading...</div>;
+  if (status === "loading") return <PageLoader />;
   if (!customer) return <div className="p-6 text-slate-800 dark:text-slate-100">Customer not found</div>;
 
   return (
-    <div className="min-h-screen space-y-6 p-6 text-slate-900 dark:text-slate-100">
+    <div className="mx-auto max-w-7xl space-y-6 text-slate-900 dark:text-slate-100">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <h1 className="text-3xl font-bold text-emerald-700 dark:text-emerald-300">
           {customer.full_name}
@@ -55,7 +56,7 @@ export default function CustomerDetailsClient({ id }: { id: string }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: i * 0.05 }}
-            className="rounded-lg border border-slate-200 bg-white p-4 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
           >
             <p>Total: {currency.format(Number(c.total_price || 0))}</p>
             <p>Balance: {currency.format(Number(c.balance || 0))}</p>
@@ -75,7 +76,7 @@ export default function CustomerDetailsClient({ id }: { id: string }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: i * 0.05 }}
-            className="rounded-lg border border-slate-200 bg-white p-3 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-2xl border border-slate-200 bg-white p-3 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
           >
             {currency.format(Number(p.amount_paid || 0))} - {p.payment_date}
           </motion.div>

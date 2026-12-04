@@ -64,7 +64,6 @@ export const addProduct = createAsyncThunk("products/add", async ({token, data}:
     return res.data;
 });
 
-
 // SINGLE PRODUCT (details + models)
 export const fetchProductDetails = createAsyncThunk(
     "products/details",
@@ -107,18 +106,12 @@ const productSlice = createSlice({
             .addCase(fetchProducts.rejected, (state) => {
                 state.status = "failed";
             })
-            // .addCase(addProduct.pending, (state) =>{
-            //     state.status = "loading";
-            // })
             .addCase(addProduct.fulfilled, (state, action) => {
                 state.products.push(action.payload);
             })
             .addCase(addProduct.rejected, (state) => {
                 state.status = "failed";
             })
-            // .addCase(fetchProductDetails.pending, (state) => {
-            //     state.status = "loading";
-            // })
             .addCase(fetchProductDetails.fulfilled, (state, action) => {
                 state.product = action.payload;
                 state.models = action.payload.models || [];
@@ -126,9 +119,6 @@ const productSlice = createSlice({
             .addCase(fetchProductDetails.rejected, (state) => {
                 state.status = "failed";
             })
-            // .addCase(addProductModel.pending, (state) => {
-            //     state.status = "loading";
-            // })
             .addCase(addProductModel.fulfilled, (state, action) => {
                 state.models.push(action.payload);
             })

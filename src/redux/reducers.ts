@@ -2,8 +2,6 @@ import { combineReducers } from "@reduxjs/toolkit";
 import {
     userReducer,
     imageReducer,
-    secondUserReducer,
-    authorReducer,
     customerReducer,
     contractReducer,
     paymentReducer,
@@ -15,8 +13,6 @@ import {
 const rootReducer = combineReducers({
     user: userReducer,
     image: imageReducer,
-    secondUser: secondUserReducer,
-    author: authorReducer,
     customer: customerReducer,
     contract: contractReducer,
     payment: paymentReducer,

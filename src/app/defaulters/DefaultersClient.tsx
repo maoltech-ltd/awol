@@ -55,16 +55,16 @@ export default function DefaultersClient() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search name, phone or product…"
-          className="w-full rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-emerald-600 sm:w-72 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-400"
+          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-emerald-600 sm:w-72 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-400"
         />
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Overdue contracts</p>
           <p className="mt-1 text-2xl font-semibold">{rows.length}</p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Outstanding balance</p>
           <p className="mt-1 text-2xl font-semibold">{currency.format(totalOutstanding)}</p>
         </div>
@@ -73,7 +73,7 @@ export default function DefaultersClient() {
       {status === "loading" && customers.length === 0 ? (
         <p className="py-12 text-center text-sm text-slate-500">Loading defaulters…</p>
       ) : status === "failed" ? (
-        <div className="flex items-center justify-between rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-center justify-between rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
           <span>{error}</span>
           <button onClick={() => token && dispatch(fetchDefaults({ token }))} className="font-medium underline">
             Retry
@@ -84,7 +84,7 @@ export default function DefaultersClient() {
           {customers.length === 0 ? "No overdue contracts. 🎉" : "No matches."}
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-emerald-50 text-slate-700 dark:bg-emerald-950/40 dark:text-slate-200">
               <tr>

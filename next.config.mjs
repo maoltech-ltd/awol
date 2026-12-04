@@ -18,7 +18,7 @@ const nextConfig = {
     removeConsole: process.env.NODE_ENV === 'production',
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'recharts', '@nextui-org/react', 'framer-motion'],
+    optimizePackageImports: ['lucide-react', 'recharts', 'framer-motion'],
   },
   async headers() {
     return [

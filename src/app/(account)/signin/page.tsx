@@ -1,106 +1,86 @@
 "use client";
-import { useAppDispatch } from '@/src/redux/hooks/dispatch';
-import { loginUser } from '@/src/redux/slice/userSlice';
-import Link from 'next/link';
-import { useForm } from 'react-hook-form';
-import * as Yup from 'yup';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { AiOutlineEye, AiOutlineEyeInvisible } from '@/src/components/icon';
-import ErrorModal from '@/src/components/Modal/ErrorModal';
-import SuccessModal from '@/src/components/Modal/SuccessModal';
-import { yupResolver } from '@hookform/resolvers/yup';
 
-const SignIn = () => {
-    const dispatch = useAppDispatch();
-    const router = useRouter();
-    const [showPassword, setShowPassword] = useState(false);
-    const [successModalOpen, setSuccessModalOpen] = useState(false);
-    const [errorModalOpen, setErrorModalOpen] = useState(false);
-    const [errorMessage, setErrorMessage] = useState('');
-    const [successMessage, setSuccessMessage] = useState('');
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import * as Yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { ArrowRight, Loader2, Lock, Mail } from "lucide-react";
+import { useAppDispatch } from "@/src/redux/hooks/dispatch";
+import { loginUser } from "@/src/redux/slice/userSlice";
+import AuthLayout from "@/src/components/Auth/AuthLayout";
+import FormField from "@/src/components/Auth/FormField";
+import FormAlert from "@/src/components/Auth/FormAlert";
 
-    // form validation rules 
-    const validationSchema = Yup.object().shape({
-        email: Yup.string().email().required('Email is required'),
-        password: Yup.string().required('Password is required')
-    });
+const schema = Yup.object({
+  email: Yup.string().email("Enter a valid email").required("Email is required"),
+  password: Yup.string().required("Password is required"),
+});
 
-    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
-        resolver: yupResolver(validationSchema)
-    });
+type FormValues = Yup.InferType<typeof schema>;
 
-    async function onSubmit(data: any) {
-        dispatch(loginUser(data))
-            .unwrap()
-            .then(() => {
-                setSuccessMessage("Login successful!");
-                setSuccessModalOpen(true);
-                setTimeout(() => {
-                    setSuccessModalOpen(false);
-                    // Only allow same-site relative paths (no "//host" open redirects).
-                    const next = new URLSearchParams(window.location.search).get("next");
-                    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-                    router.push(safeNext);
-                }, 2000);
-            })
-            .catch((error: any) => {
-                setErrorMessage(error.message);
-                setErrorModalOpen(true);
-                setTimeout(() => {
-                    setErrorModalOpen(false);
-                }, 2000);
-            });
+export default function SignIn() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: yupResolver(schema) });
+
+  async function onSubmit(data: FormValues) {
+    setError("");
+    try {
+      await dispatch(loginUser(data)).unwrap();
+      setSuccess("Welcome back! Taking you in…");
+      // Only allow same-site relative paths (no "//host" open redirects).
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+      setTimeout(() => router.push(safeNext), 700);
+    } catch (e: any) {
+      setError(e?.message?.includes("401") ? "Incorrect email or password." : e?.message || "Sign in failed. Please try again.");
     }
+  }
 
-    return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-dark">
-            <div className="card w-full max-w-md bg-white dark:bg-dark rounded-lg shadow-lg p-6 space-y-4">
-                <h4 className="text-center text-2xl font-semibold dark:text-white">Login</h4>
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                    <div className="form-group">
-                        <label className="dark:text-white">Email</label>
-                        <input 
-                            type="text"
-                            {...register('email')} 
-                            className={`form-control w-full p-3 rounded-lg border ${errors.email ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-blue-500`}
-                        />
-                        {errors.email && <span className="text-red-500 text-sm">{errors.email?.message}</span>}
-                    </div>
-                    <div className="form-group relative">
-                        <label className="dark:text-white">Password</label>
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            {...register('password')}
-                            className={`form-control w-full p-3 rounded-lg border ${errors.password ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-blue-500`}
-                        />
-                        <div
-                            className="absolute top-10 right-3 cursor-pointer text-gray-500"
-                            onClick={() => setShowPassword(prev => !prev)}
-                        >
-                            {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye  />}
-                        </div>
-                        {errors.password && <span className="text-red-500 text-sm">{errors.password?.message}</span>}
-                    </div>
-                    <div className="flex justify-between items-center">
-                        <button
-                            disabled={isSubmitting}
-                            className="btn btn-primary w-full bg-gradient-to-r from-blue-500 to-teal-400 text-white py-2 rounded-lg transition duration-300 ease-in-out transform hover:scale-105"
-                        >
-                            {isSubmitting ? <span className="spinner-border spinner-border-sm mr-1"></span> : "Login"}
-                        </button>
-                    </div>
-                    <div className="flex justify-center mt-4">
-                        <Link href="/signup" className="text-blue-500 hover:underline dark:text-blue-400">
-                            Don&apos;t have an account? Sign up
-                        </Link>
-                    </div>
-                </form>
-            </div>
-            <ErrorModal isOpen={errorModalOpen} onClose={() => setErrorModalOpen(false)} message={errorMessage} />
-            <SuccessModal isOpen={successModalOpen} onClose={() => setSuccessModalOpen(false)} message={successMessage} />
-        </div>
-    );
-};
-
-export default SignIn;
+  return (
+    <AuthLayout title="Welcome back" subtitle="Sign in to the AWOL back office.">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        <FormAlert type="error" message={error} />
+        <FormAlert type="success" message={success} />
+        <FormField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@company.com"
+          icon={<Mail size={18} />}
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <FormField
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="••••••••"
+          icon={<Lock size={18} />}
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <button type="submit" disabled={isSubmitting || Boolean(success)} className="btn-primary btn-shine w-full py-3.5 text-base">
+          {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : null}
+          {isSubmitting ? "Signing in…" : "Sign in"}
+          {!isSubmitting && <ArrowRight size={18} />}
+        </button>
+        <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+          Need a staff account?{" "}
+          <Link href="/signup" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+            Create one
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
+  );
+}
